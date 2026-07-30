@@ -1,0 +1,296 @@
+/* --beat: 한 박자 길이. 속도 슬라이더가 인라인 스타일로 무대(.stage)에 넣어준다. */
+.stage {
+  --beat: 1s;
+}
+
+/* 정지 상태에서는 무대 안의 모든 애니메이션을 그 자리에서 멈춘다 */
+.stage.is-paused * {
+  animation-play-state: paused;
+}
+
+/* ===== 파츠 애니메이션 (동작 종류와 무관하게 항상 동작) ===== */
+.cat-head-group {
+  transform-box: fill-box;
+  transform-origin: 50% 95%;
+  animation: headBob var(--beat) ease-in-out infinite;
+}
+
+@keyframes headBob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(4deg);
+  }
+}
+
+.cat-ear--l,
+.cat-ear--r {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: earTwitch calc(var(--beat) * 2) ease-in-out infinite;
+}
+
+.cat-ear--r {
+  animation-delay: calc(var(--beat) * -1);
+}
+
+@keyframes earTwitch {
+  0%,
+  70%,
+  100% {
+    transform: rotate(0deg);
+  }
+  80% {
+    transform: rotate(-9deg);
+  }
+  90% {
+    transform: rotate(6deg);
+  }
+}
+
+.cat-eyes {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: blink calc(var(--beat) * 4) ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+
+.cat-tail-group {
+  transform-box: fill-box;
+  transform-origin: 0% 88%;
+  animation: tailWag calc(var(--beat) * 0.5) ease-in-out infinite;
+}
+
+@keyframes tailWag {
+  0%,
+  100% {
+    transform: rotate(-13deg);
+  }
+  50% {
+    transform: rotate(15deg);
+  }
+}
+
+.cat-arm--l {
+  transform-box: fill-box;
+  transform-origin: 50% 8%;
+  animation: armWaveL var(--beat) ease-in-out infinite;
+}
+
+.cat-arm--r {
+  transform-box: fill-box;
+  transform-origin: 50% 8%;
+  animation: armWaveR var(--beat) ease-in-out infinite;
+}
+
+@keyframes armWaveL {
+  0%,
+  100% {
+    transform: rotate(14deg);
+  }
+  50% {
+    transform: rotate(-32deg);
+  }
+}
+
+@keyframes armWaveR {
+  0%,
+  100% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(32deg);
+  }
+}
+
+.cat-leg--l,
+.cat-leg--r {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: legTap var(--beat) ease-in-out infinite;
+}
+
+.cat-leg--r {
+  animation-delay: calc(var(--beat) * -0.5);
+}
+
+@keyframes legTap {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+  50% {
+    transform: translateY(-7px) scaleY(0.86);
+  }
+}
+
+.cat-shadow {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: shadowPulse var(--beat) ease-in-out infinite;
+}
+
+@keyframes shadowPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(0.86);
+    opacity: 0.22;
+  }
+}
+
+/* ===== 춤 동작별 전체 움직임 ===== */
+.move-wiggle .cat {
+  animation: moveWiggle calc(var(--beat) * 2) ease-in-out infinite;
+}
+
+@keyframes moveWiggle {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-6deg);
+  }
+  25% {
+    transform: translateY(-7px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(0) rotate(6deg);
+  }
+  75% {
+    transform: translateY(-7px) rotate(0deg);
+  }
+}
+
+.move-jump .cat {
+  animation: moveJump var(--beat) cubic-bezier(0.3, 0.7, 0.4, 1) infinite;
+}
+
+@keyframes moveJump {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  14% {
+    transform: translateY(5px) scale(1.07, 0.9);
+  }
+  46% {
+    transform: translateY(-44px) scale(0.95, 1.08);
+  }
+  78% {
+    transform: translateY(0) scale(1.05, 0.94);
+  }
+}
+
+.move-spin .cat {
+  animation: moveSpin calc(var(--beat) * 4) linear infinite;
+}
+
+@keyframes moveSpin {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+
+.move-groove .cat {
+  animation: moveGroove calc(var(--beat) * 4) ease-in-out infinite;
+}
+
+@keyframes moveGroove {
+  0%,
+  100% {
+    transform: translate(-26px, 0) rotate(-9deg);
+  }
+  25% {
+    transform: translate(0, -12px) rotate(0deg);
+  }
+  50% {
+    transform: translate(26px, 0) rotate(9deg);
+  }
+  75% {
+    transform: translate(0, -12px) rotate(0deg);
+  }
+}
+
+/* ===== 무대 연출 ===== */
+.note {
+  animation: noteFloat calc(var(--beat) * 4) linear infinite;
+}
+
+@keyframes noteFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(0) rotate(-10deg);
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-190px) rotate(18deg);
+  }
+}
+
+.floor-glow {
+  animation: floorPulse var(--beat) ease-in-out infinite;
+}
+
+@keyframes floorPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+.light--l {
+  animation: lightSwingL calc(var(--beat) * 4) ease-in-out infinite;
+}
+
+.light--r {
+  animation: lightSwingR calc(var(--beat) * 4) ease-in-out infinite;
+}
+
+@keyframes lightSwingL {
+  0%,
+  100% {
+    transform: rotate(-12deg);
+    opacity: 0.28;
+  }
+  50% {
+    transform: rotate(10deg);
+    opacity: 0.45;
+  }
+}
+
+@keyframes lightSwingR {
+  0%,
+  100% {
+    transform: rotate(12deg);
+    opacity: 0.45;
+  }
+  50% {
+    transform: rotate(-10deg);
+    opacity: 0.28;
+  }
+}
